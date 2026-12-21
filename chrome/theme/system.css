@@ -1,0 +1,17 @@
+/* Theme color source: system (GTK / GNOME) colors.
+ * The base color comes from the GTK theme and the toolbar gradient is
+ * built from the accent color chosen in GNOME Settings.
+ * Firefox paints the gradient at 50% opacity over this base. */
+:root {
+    /* GTK window background, follows the light/dark system style */
+    --tint-base: Canvas !important;
+    /* Same gradient shape as Nova, colored with the system accent */
+    --toolbox-background-gradient-leading: light-dark(
+        color-mix(in srgb, AccentColor 12%, white),
+        color-mix(in srgb, AccentColor 45%, black)
+    ) !important;
+    --toolbox-background-gradient-trailing: light-dark(
+        color-mix(in srgb, AccentColor 28%, white),
+        color-mix(in srgb, AccentColor 75%, black)
+    ) !important;
+}

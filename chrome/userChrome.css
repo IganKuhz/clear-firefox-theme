@@ -1,0 +1,172 @@
+/* Color source: switch between Firefox and system colors by swapping this import
+ *   Firefox colors:   @import "./theme/nova.css";
+ *   System (GNOME):   @import "./theme/system.css"; */
+@import "./theme/nova.css";
+/* Fullscreen and pointer lock warnings: pill style */
+@import "./fullscreen-pill.css";
+/* Opacity levels, all derived from the tint base color.
+ * Text color is still painted by the active Firefox theme. */
+:root {
+    --theme-border: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)) !important;
+    --theme-primary: color-mix(in srgb, var(--tint-base) 75%, transparent) !important;
+    --theme-opaque: var(--tint-base) !important;
+    /* Opacity of menus, panels and the focused address bar */
+    --menu-opacity: 95%;
+    /* Opacity of fullscreen and pointer-lock warnings */
+    --pill-opacity: 95%;
+}
+/* Make the main window completely transparent */
+#main-window, body {
+background-color: transparent !important;
+appearance: win-glass !important;
+}
+/* Make navbar transparent */
+#nav-bar, #TabsToolbar, #PersonalToolbar {
+background-color: transparent !important;
+background-image: none !important;
+}
+/* Apply theme */
+#navigator-toolbox {
+background-color: var(--theme-primary) !important;
+border: none !important;
+}
+/* Content area: Nova's default radius (12px) on all four corners.
+ * #browser supplies the single tint behind transparent pages. */
+.browserContainer {
+    border-radius: var(--border-radius-medium) !important;
+}
+#browser{
+max-width: 100% !important;
+background: var(--theme-primary) !important;
+/* Bottom corners: 12px too, so the tint behind the page follows the page corners */
+border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium) !important;
+}
+/* Selected Tab Background Color */
+.tab-background[selected] {
+    background-color: var(--theme-opaque) !important;
+}
+/* Rightclick menu themes  */
+menupopup, panel {
+    /* Firefox paints popup backgrounds from these variables; setting them
+     * keeps every menu (context, app menu, panels) on the same translucent tint */
+    --panel-background-color: color-mix(in srgb, var(--tint-base) var(--menu-opacity), transparent) !important;
+    /* Nova's default corner radius for menus and panels */
+    --panel-border-radius: var(--border-radius-xlarge) !important;
+}
+menupopup::part(content),
+panel::part(content),
+.menupopup-arrowscrollbox {
+    background-color: color-mix(in srgb, var(--tint-base) var(--menu-opacity), transparent) !important;
+}
+/* The menu border is left to Firefox (1px line in the text color at 24%) */
+/* Context menus: match the app menu look (rounded items, accent highlight)
+ * instead of the square blue system highlight */
+menupopup {
+    /* Same pill radius as app menu items */
+    --menuitem-border-radius: var(--panel-menuitem-border-radius) !important;
+    --menuitem-margin: 0 8px !important;
+    /* Same row height as app menu items: 8px vertical padding and the
+     * regular UI font size (Linux menus default to 0.25em and the system menu font) */
+    --menuitem-padding-block: 8px !important;
+    /* Same side padding inside each item as app menu items */
+    --menuitem-padding-inline: var(--panel-menuitem-padding-inline) !important;
+    font-size: inherit !important;
+    /* Space between the menu edge and the first/last item: the app menu
+     * uses 8px of body padding (its panel padding is disabled) */
+    --panel-padding: 8px 0 !important;
+}
+/* Context menu separators: same inset from the menu edge as the app menu */
+menupopup menuseparator {
+    padding-inline: var(--panel-separator-padding-inline) !important;
+}
+menuitem[_moz-menuactive]:not([disabled]),
+menu[_moz-menuactive]:not([disabled]) {
+    background-color: var(--button-background-color-hover) !important;
+    color: inherit !important;
+}
+/* Context menu navigation row (back, forward, reload, bookmark): each button
+ * spans a quarter of the menu width, so draw a compact pill around the icon
+ * instead of highlighting the whole button */
+#context-navigation > .menuitem-iconic {
+    position: relative !important;
+    padding: 0 !important;
+    /* Let the highlight show if it ever exceeds the button box */
+    overflow: visible !important;
+}
+#context-navigation > .menuitem-iconic[_moz-menuactive] {
+    background-color: transparent !important;
+}
+#context-navigation {
+    margin-inline: 0 !important;
+}
+#context-navigation > .menuitem-iconic[_moz-menuactive]::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    translate: -50% -50% !important;
+    /* Pill shape, wider than tall. The button is only as tall as its icon
+     * (16px + 7px padding on each side), so the pill must fit inside it
+     * or it gets clipped at the top and bottom */
+    width: calc(var(--icon-size) + 26px) !important;
+    height: calc(var(--icon-size) + 12px) !important;
+    border-radius: var(--panel-menuitem-border-radius) !important;
+    background: var(--button-background-color-hover) !important;
+}
+/* urlbar themes */
+.urlbar[focused] {
+    .urlbar-background {
+        background: color-mix(in srgb, var(--tint-base) var(--menu-opacity), transparent) !important;
+    }
+}
+.urlbarView-background {
+    background: color-mix(in srgb, var(--tint-base) var(--menu-opacity), transparent) !important;
+}
+/* Edit Hamburger menu theme*/
+#appMenu-popup {
+.panel-subview-body {
+    /* Transparent: the panel itself already paints the translucent tint,
+     * a second layer here would make the app menu more opaque than other menus */
+    background: transparent !important;
+}
+}
+/* Search Engine Switcher Theme */
+.searchmode-switcher-panel {
+    .searchmode-switcher-panel-list {
+        background: var(--theme-primary) !important;
+    }
+}
+.button-background.labelled:not([type="primary"]){
+    background: var(--theme-primary) !important;
+}
+/* Scrollbars in the browser interface: transparent track, only the thumb shows */
+:root {
+    scrollbar-color: color-mix(in srgb, currentColor 40%, transparent) transparent !important;
+}
+
+/* Toolbar customization screen. It is drawn inside the main window, so it is
+ * styled from here and not from userContent.css. */
+#customization-container {
+    /* Give this screen its own 75% layer instead of Firefox's very
+     * translucent toolbar color. */
+    background-color: var(--theme-primary) !important;
+}
+/* When customization lives inside #browser, don't stack its layer on the
+ * content tint. If Firefox places it elsewhere, its own layer still works. */
+#browser:has(#customization-container:not([hidden])) {
+    background: transparent !important;
+}
+
+/* Floating link/loading status: keep Firefox's automatic side switching. */
+#statuspanel:not([hidden]) {
+    margin: 10px !important;
+    max-width: calc(100% - 20px) !important;
+}
+#statuspanel-label {
+    margin-inline: 0 !important;
+    padding: 4px 10px !important;
+    border: 1px solid var(--theme-border) !important;
+    border-radius: var(--panel-border-radius) !important;
+    background: color-mix(in srgb, var(--tint-base) var(--menu-opacity), transparent) !important;
+    box-shadow: var(--panel-box-shadow) !important;
+}

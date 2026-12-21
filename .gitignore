@@ -1,0 +1,9 @@
+# Backup copies of the theme files
+*.bak
+*.bak2
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp

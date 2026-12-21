@@ -1,0 +1,7 @@
+/* Theme color source: Firefox Nova colors.
+ * These variables are defined by Firefox itself and already switch
+ * between light and dark with the active theme. */
+:root {
+    /* Window base color: white in light mode, dark gray in dark mode */
+    --tint-base: var(--toolbox-background-color) !important;
+}
