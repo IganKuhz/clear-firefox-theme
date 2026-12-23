@@ -58,6 +58,8 @@ border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium) !impo
 .tab-background[selected] {
     background-color: var(--theme-opaque) !important;
 }
+/* Only style menus in the main browser window, not Library and other windows. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 /* Rightclick menu themes  */
 menupopup, panel {
     /* Firefox paints popup backgrounds from these variables; setting them
@@ -96,6 +98,7 @@ menuitem[_moz-menuactive]:not([disabled]),
 menu[_moz-menuactive]:not([disabled]) {
     background-color: var(--button-background-color-hover) !important;
     color: inherit !important;
+}
 }
 /* Context menu navigation row (back, forward, reload, bookmark): each button
  * spans a quarter of the menu width, so draw a compact pill around the icon
@@ -149,11 +152,13 @@ menu[_moz-menuactive]:not([disabled]) {
         background: var(--theme-primary) !important;
     }
 }
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 .button-background.labelled:not([type="primary"]){
     background: var(--theme-primary) !important;
 }
+}
 /* Scrollbars in the browser interface: transparent track, only the thumb shows */
-:root {
+:root#main-window {
     scrollbar-color: color-mix(in srgb, currentColor 40%, transparent) transparent !important;
 }
 
@@ -183,3 +188,47 @@ menu[_moz-menuactive]:not([disabled]) {
     background: color-mix(in srgb, var(--tint-base) var(--menu-opacity), transparent) !important;
     box-shadow: var(--panel-box-shadow) !important;
 }
+
+/* Library only: preserve its window frame and layout, restyle its controls. */
+#places {
+    --library-border-color: light-dark(rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.18));
+}
+#places :is(#placesToolbox, #placesToolbar, #placesView, #placesList,
+            #contentView, #placesViewsBox, #placeContent, #infoBox, splitter) {
+    border-color: var(--library-border-color) !important;
+    border-radius: 0 !important;
+}
+/* Downloads uses a separate native richlistbox, not #placeContent. */
+#places #downloadsListBox {
+    appearance: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+/* Keep Library's search field in sync with its panel borders. The search
+ * input lives inside moz-input-search's shadow root, so set its input tokens. */
+#places #searchFilter {
+    --input-border: 1px solid var(--library-border-color);
+}
+/* The details pane uses a regular HTML input, not moz-input-search. */
+#places #editBMPanel_namePicker {
+    border-color: var(--library-border-color) !important;
+}
+/* Library highlights match the browser without changing control shapes. */
+#places :is(#placesToolbar > toolbarbutton, #placesMenu > menu):is(:hover, [open]):not([disabled]),
+#places menupopup :is(menuitem, menu)[_moz-menuactive]:not([disabled]) {
+    background-color: var(--button-background-color-hover) !important;
+    color: inherit !important;
+}
+#places .placesTree > treechildren::-moz-tree-row(selected),
+#places #downloadsListBox > richlistitem[selected] {
+    background-color: var(--button-background-color-hover) !important;
+}
+/* Firefox's selected icons/text default to white for its stronger selection
+ * color; use the adaptive field foreground on the softer menu highlight. */
+#places .placesTree > treechildren::-moz-tree-image(selected),
+#places .placesTree > treechildren::-moz-tree-twisty(selected),
+#places .placesTree > treechildren::-moz-tree-cell-text(selected),
+#places #downloadsListBox > richlistitem[selected] {
+    color: FieldText !important;
+}
+
