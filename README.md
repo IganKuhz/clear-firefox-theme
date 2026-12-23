@@ -60,6 +60,20 @@ The theme does not blur web pages or the desktop. Without desktop blur, the wall
 - A desktop capable of displaying translucent windows.
 - Optional: desktop blur, such as GNOME with Blur My Shell.
 
+## Changelog
+
+### v1.0.2
+
+**Fixed**
+
+- Menus, labelled buttons and scrollbars are now limited to the main browser window. Library (and other Firefox windows) keep their original menus.
+
+**Changed**
+
+- Library: internal borders now share a single color and have square corners, including the Downloads list.
+- Library: the search and "Name" fields use the unified border color, keeping Firefox's default focus ring.
+- Library: selected rows, buttons and menu items use the main window's highlight color, with icons and text adapted for light and dark mode.
+
 ## Installation
 
 First, enable `toolkit.legacyUserProfileCustomizations.stylesheets` in `about:config`.
