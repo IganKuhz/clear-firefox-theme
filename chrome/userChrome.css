@@ -41,6 +41,19 @@ background: var(--theme-primary) !important;
 /* Bottom corners: 12px too, so the tint behind the page follows the page corners */
 border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium) !important;
 }
+/* Maximized windows meet the screen edge without rounded bottom corners. */
+:root[sizemode="maximized"] #browser {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+/* The content edge also meets the screen when the window is maximized. */
+:root[sizemode="maximized"] .browserContainer {
+    border-bottom-right-radius: 0 !important;
+}
+/* Without the sidebar, the content also reaches the left screen edge. */
+:root[sizemode="maximized"] #sidebar-container[hidden] ~ #tabbrowser-tabbox .browserContainer {
+    border-bottom-left-radius: 0 !important;
+}
 /* Selected Tab Background Color */
 .tab-background[selected] {
     background-color: var(--theme-opaque) !important;
