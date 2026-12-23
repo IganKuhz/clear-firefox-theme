@@ -62,6 +62,12 @@ The theme does not blur web pages or the desktop. Without desktop blur, the wall
 
 ## Changelog
 
+### v1.0.3
+
+**Fixed**
+
+- Only default labelled buttons now take the theme tint. Destructive buttons such as "Delete all" keep their red color, and ghost buttons such as VPN "Settings" keep their hover highlight.
+
 ### v1.0.2
 
 **Fixed**
