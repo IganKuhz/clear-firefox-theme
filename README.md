@@ -74,6 +74,8 @@ The theme does not blur web pages or the desktop. Without desktop blur, the wall
 - Library: the search and "Name" fields use the unified border color, keeping Firefox's default focus ring.
 - Library: selected rows, buttons and menu items use the main window's highlight color, with icons and text adapted for light and dark mode.
 
+See [Releases](https://github.com/IganKuhz/clear-firefox-theme/releases) for the full changelog.
+
 ## Installation
 
 First, enable `toolkit.legacyUserProfileCustomizations.stylesheets` in `about:config`.
