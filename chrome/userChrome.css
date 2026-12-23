@@ -153,7 +153,9 @@ menu[_moz-menuactive]:not([disabled]) {
     }
 }
 @-moz-document url("chrome://browser/content/browser.xhtml") {
-.button-background.labelled:not([type="primary"]){
+/* Only default buttons take the theme tint. Primary, destructive and ghost
+ * buttons (e.g. "Delete all", VPN "Settings") keep the colors Firefox gives them */
+.button-background.labelled[type="default"]{
     background: var(--theme-primary) !important;
 }
 }
