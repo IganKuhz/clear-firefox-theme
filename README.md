@@ -44,7 +44,7 @@ The status panel floats above the window edge instead of being attached to the c
 
 ## Features
 
-- Translucent Firefox interface with a 75% base tint.
+- Translucent Firefox interface with a 70% base tint.
 - Light and dark colors from Firefox's active theme; GTK/GNOME colors are an optional alternative.
 - Menus, panels and the focused address bar tinted at 95%.
 - Nova-style context menus, a floating status panel and compact fullscreen and pointer-lock warnings.
@@ -62,23 +62,21 @@ The theme does not blur web pages or the desktop. Without desktop blur, the wall
 
 ## Changelog
 
-### v1.0.3
-
-**Fixed**
-
-- Only default labelled buttons now take the theme tint. Destructive buttons such as "Delete all" keep their red color, and ghost buttons such as VPN "Settings" keep their hover highlight.
-
-### v1.0.2
-
-**Fixed**
-
-- Menus, labelled buttons and scrollbars are now limited to the main browser window. Library (and other Firefox windows) keep their original menus.
+### v1.0.4
 
 **Changed**
 
-- Library: internal borders now share a single color and have square corners, including the Downloads list.
-- Library: the search and "Name" fields use the unified border color, keeping Firefox's default focus ring.
-- Library: selected rows, buttons and menu items use the main window's highlight color, with icons and text adapted for light and dark mode.
+- The interface is slightly more transparent, with the base tint reduced to 70%.
+- Nova's color gradient now appears only on the tab strip, keeping the rest of the window uniform.
+
+**Fixed**
+
+- Window corners now align properly when Firefox is snapped to the side of the screen.
+- Restored the default search box on the home page.
+
+**Removed**
+
+- Unused styles from the internal pages stylesheet.
 
 See [Releases](https://github.com/IganKuhz/clear-firefox-theme/releases) for the full changelog.
 
@@ -147,7 +145,7 @@ Keep only one of the two imports and restart Firefox. Custom Firefox themes may 
 
 Edit these values in `chrome/userChrome.css`:
 
-- `--theme-primary`: base tint, currently **75%**.
+- `--theme-primary`: base tint, currently **70%**.
 - `--menu-opacity`: menus, panels, focused address bar and floating status panel, currently **95%**.
 - `--pill-opacity`: fullscreen and pointer-lock warnings, currently **95%**.
 
